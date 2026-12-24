@@ -1,0 +1,23 @@
+[Unit]
+Description=Number Web AML backend (navigate.number.web.za)
+After=network-online.target number-navigate-sms.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=numbernavigate
+Group=numbernavigate
+WorkingDirectory=/opt/number-navigate-aml/web-telecom-aml/backend
+EnvironmentFile=/etc/number-navigate-aml.env
+Environment=AML_BACKEND_PORT=3090
+ExecStart=/usr/bin/node /opt/number-navigate-aml/web-telecom-aml/backend/dist/src/server.js
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/number-navigate-aml
+
+[Install]
+WantedBy=multi-user.target

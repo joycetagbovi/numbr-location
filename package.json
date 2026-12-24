@@ -1,0 +1,23 @@
+{
+  "name": "number-aml",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ETSI TS 103 625 Advanced Mobile Location for Google-free Android and Number Web",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "web-telecom-aml/backend",
+    "web-telecom-aml/web-sdk",
+    "test-kit"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "preview": "npm run build -w @number/aml-backend && AML_LOCAL_PREVIEW=1 AML_BACKEND_PORT=43127 DATABASE_URL=postgresql://127.0.0.1:5432/number_aml node web-telecom-aml/backend/dist/src/server.js",
+    "test:android": "android-aml/gradlew -p android-aml :aml-core:test",
+    "test:e2e": "node scripts/e2e.mjs",
+    "mock-psap": "npm run start --workspace test-kit"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

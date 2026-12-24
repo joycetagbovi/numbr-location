@@ -1,0 +1,38 @@
+# Build outputs
+**/build/
+**/dist/
+**/.gradle/
+**/out/
+**/*.apk
+**/*.aab
+**/node_modules/
+**/dist/
+**/.kotlin/
+
+# Android local SDK path
+**/local.properties
+**/.cxx/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+
+# Test / coverage
+**/coverage/
+**/.nyc_output/
+
+# Logs that must never contain location; ignore accidental dumps
+*.log
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Local PostgreSQL data and sockets
+/.local-aml/

@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://number.local/schemas/aml-countries.schema.json",
+  "title": "AML country configuration profiles",
+  "description": "Shared country profiles for the Google-free Android AML priv-app and the Number Web / telecom AML backend. Protocol parameters follow ETSI TS 103 625. Endpoint URLs and SMS destinations marked placeholder must be replaced with the national AML endpoint before production use.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "defaults", "profiles"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "defaults": { "$ref": "#/$defs/protocolDefaults" },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/profile" }
+    }
+  },
+  "$defs": {
+    "protocolDefaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amlVersion",
+        "smsHeader",
+        "httpsBodyFormat",
+        "locationConfidence",
+        "sendOffsetsSeconds",
+        "maxWindowSeconds",
+        "t1TimeoutSeconds",
+        "httpsTimeoutMs",
+        "httpsMaxRetries"
+      ],
+      "properties": {
+        "amlVersion": { "type": "integer", "minimum": 1, "maximum": 999 },
+        "smsHeader": {
+          "type": "string",
+          "description": "ETSI TS 103 625 Annex A header name. The normative value is A\"ML (quotation mark in character position 2)."
+        },
+        "httpsBodyFormat": {
+          "type": "string",
+          "enum": ["form", "json"],
+          "description": "form is the normative ETSI Annex B application/x-www-form-urlencoded body. json is a field-compatible encoding of the same Annex B keys for the Number telecom API and the mock PSAP."
+        },
+        "locationConfidence": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.99,
+          "description": "HTTPS location_confidence as a fraction in (0,1). SMS lc is the same value as an integer percentage."
+        },
+        "sendOffsetsSeconds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "maxWindowSeconds": { "type": "integer", "minimum": 1 },
+        "t1TimeoutSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "ETSI T1: maximum time to wait for a location fix before sending the best available result, including a null-location message."
+        },
+        "httpsTimeoutMs": { "type": "integer", "minimum": 100 },
+        "httpsMaxRetries": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "notes"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["placeholder", "test", "production"],
+          "description": "placeholder and test URLs are not national PSAP endpoints. production is reserved for operator-supplied live endpoints."
+        },
+        "httpsUrl": {
+          "type": ["string", "null"],
+          "description": "AML HTTPS reception URL. Null when the country profile does not use HTTPS."
+        },
+        "smsDestination": {
+          "type": ["string", "null"],
+          "description": "SMS destination for AML. Often the emergency short code or a national long number. Null when SMS is unused. The test profile uses E.164 +27834337276."
+        },
+        "smsLocalFormat": {
+          "type": ["string", "null"],
+          "description": "National presentation of smsDestination. For the test profile this is the South African local number 0834337276."
+        },
+        "emergencyEmail": {
+          "type": ["string", "null"],
+          "description": "Test or operator email endpoint. The shipped test profile uses kebba@number.web.za. SMTP credentials are never stored here."
+        },
+        "nationalEndpointResponsive": {
+          "type": "boolean",
+          "description": "False when the national 112 AML HTTPS/SMS receiver does not respond. Dispatch then uses fallbackTransports immediately and does not wait on that endpoint."
+        },
+        "fallbackTransports": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["sms", "email"] },
+          "description": "Transports used when the national endpoint is unresponsive, or when the primary HTTPS/112 attempt times out, refuses the connection, or returns a non-2xx status."
+        },
+        "fallbackSmsEnv": {
+          "type": ["string", "null"],
+          "description": "Environment variable that overrides the fallback SMS recipient at runtime."
+        },
+        "fallbackEmailEnv": {
+          "type": ["string", "null"],
+          "description": "Environment variable that overrides the fallback email recipient at runtime."
+        },
+        "fallbackSmsRecipient": {
+          "type": ["string", "null"],
+          "description": "Default fallback SMS recipient. South Africa temporarily uses +27834337276 until official national AML endpoints are available. Germany and the EU template leave this null."
+        },
+        "fallbackEmailRecipient": {
+          "type": ["string", "null"],
+          "description": "Default fallback email recipient. South Africa temporarily uses kebba@number.web.za until official national AML endpoints are available. Germany and the EU template leave this null."
+        },
+        "notes": { "type": "string", "minLength": 1 }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "countryIso",
+        "name",
+        "mcc",
+        "emergencyNumbers",
+        "protocol",
+        "endpoints"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "countryIso": {
+          "type": "string",
+          "description": "ISO 3166-1 alpha-2, or EU for the generic European template."
+        },
+        "name": { "type": "string" },
+        "mcc": {
+          "type": "array",
+          "description": "Visited or home mobile country codes that select this profile. Empty only on templates that must be copied before use.",
+          "items": { "type": "string", "pattern": "^[0-9]{3}$" }
+        },
+        "emergencyNumbers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[0-9]{2,6}$" }
+        },
+        "protocol": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "amlVersion": { "type": "integer", "minimum": 1 },
+            "transports": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["sms", "https", "sip-pidf-lo", "email"] }
+            },
+            "httpsBodyFormat": { "type": "string", "enum": ["form", "json"] },
+            "locationConfidence": { "type": "number", "minimum": 0.01, "maximum": 0.99 },
+            "sendOffsetsSeconds": {
+              "type": "array",
+              "items": { "type": "integer", "minimum": 0 }
+            },
+            "maxWindowSeconds": { "type": "integer", "minimum": 1 },
+            "t1TimeoutSeconds": { "type": "integer", "minimum": 1 },
+            "httpsTimeoutMs": { "type": "integer", "minimum": 100 },
+            "httpsMaxRetries": { "type": "integer", "minimum": 0 },
+            "smsPartialImsi": { "type": "boolean" },
+            "includeAltitude": { "type": "boolean" },
+            "includeTimeOfCommunication": { "type": "boolean" }
+          }
+        },
+        "endpoints": { "$ref": "#/$defs/endpoint" }
+      }
+    }
+  }
+}

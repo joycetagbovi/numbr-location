@@ -1,0 +1,45 @@
+// AOSP / LineageOS Soong definition for the Google-free AML priv-app.
+// Place aml-core sources on the java_library and install the priv-app with
+// platform certificate and privileged: true.
+
+java_library {
+    name: "number-aml-core",
+    srcs: [
+        "../aml-core/src/main/kotlin/**/*.kt",
+    ],
+    sdk_version: "core_current",
+    kotlincflags: ["-jvm-target 17"],
+    static_libs: [
+        "kotlinx-serialization-json",
+    ],
+}
+
+android_app {
+    name: "NumberAml",
+    srcs: [
+        "src/main/kotlin/**/*.kt",
+    ],
+    resource_dirs: ["src/main/res"],
+    asset_dirs: ["src/main/assets"],
+    manifest: "src/main/AndroidManifest.xml",
+    privileged: true,
+    certificate: "platform",
+    platform_apis: true,
+    system_ext_specific: true,
+    optimize: {
+        enabled: false,
+    },
+    static_libs: [
+        "number-aml-core",
+    ],
+    required: [
+        "privapp-permissions-number-aml.xml",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-number-aml.xml",
+    src: "privapp-permissions-number-aml.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}

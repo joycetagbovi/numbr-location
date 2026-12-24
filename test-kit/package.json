@@ -1,0 +1,20 @@
+{
+  "name": "@number/aml-test-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Mock PSAP and ETSI TS 103 625 / PIDF-LO compliance receiver",
+  "bin": {
+    "aml-mock-psap": "./dist/src/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "tsc -p tsconfig.json && node dist/src/cli.js serve",
+    "test": "tsc -p tsconfig.json && node --test dist/test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

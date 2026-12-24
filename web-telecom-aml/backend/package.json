@@ -1,0 +1,23 @@
+{
+  "name": "@number/aml-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Number telecom AML backend: tokenized links, ETSI TS 103 625 dispatch, SIP PIDF-LO",
+  "main": "./dist/src/server.js",
+  "types": "./dist/src/server.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/server.js",
+    "test": "tsc -p tsconfig.json && node --test --test-concurrency=1 dist/test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.23.1",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}

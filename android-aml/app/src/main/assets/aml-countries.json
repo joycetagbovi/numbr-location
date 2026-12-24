@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "1.1.0",
+  "defaults": {
+    "amlVersion": 1,
+    "smsHeader": "A\"ML",
+    "httpsBodyFormat": "form",
+    "locationConfidence": 0.68,
+    "sendOffsetsSeconds": [0, 15, 30],
+    "maxWindowSeconds": 45,
+    "t1TimeoutSeconds": 20,
+    "httpsTimeoutMs": 8000,
+    "httpsMaxRetries": 2
+  },
+  "profiles": [
+    {
+      "id": "de",
+      "countryIso": "DE",
+      "name": "Germany",
+      "mcc": ["262"],
+      "emergencyNumbers": ["112"],
+      "protocol": {
+        "amlVersion": 1,
+        "transports": ["sms", "https"],
+        "httpsBodyFormat": "form",
+        "locationConfidence": 0.68,
+        "sendOffsetsSeconds": [0, 15, 30],
+        "maxWindowSeconds": 45,
+        "t1TimeoutSeconds": 20,
+        "smsPartialImsi": true,
+        "includeAltitude": true,
+        "includeTimeOfCommunication": true
+      },
+      "endpoints": {
+        "kind": "placeholder",
+        "httpsUrl": "https://aml.example.invalid/de/etsi-ts-103-625",
+        "smsDestination": "112",
+        "nationalEndpointResponsive": true,
+        "fallbackTransports": ["sms", "email"],
+        "fallbackSmsEnv": "AML_FALLBACK_SMS_TO",
+        "fallbackEmailEnv": "AML_FALLBACK_EMAIL_TO",
+        "fallbackSmsRecipient": null,
+        "fallbackEmailRecipient": null,
+        "notes": "PLACEHOLDER. Germany operates a national AML endpoint (ILS Freiburg, with redundancy) for 112. Replace httpsUrl and confirm the SMS destination with the national AML operator before any production use. These values are not live PSAP addresses. If the primary HTTPS/112 attempt times out, refuses the connection, or returns non-2xx, fallback SMS and email use AML_FALLBACK_SMS_TO and AML_FALLBACK_EMAIL_TO."
+      }
+    },
+    {
+      "id": "za",
+      "countryIso": "ZA",
+      "name": "South Africa",
+      "mcc": ["655"],
+      "emergencyNumbers": ["112", "10111", "10177"],
+      "protocol": {
+        "amlVersion": 1,
+        "transports": ["sms", "https"],
+        "httpsBodyFormat": "form",
+        "locationConfidence": 0.68,
+        "sendOffsetsSeconds": [0, 15, 30],
+        "maxWindowSeconds": 45,
+        "t1TimeoutSeconds": 20,
+        "smsPartialImsi": true,
+        "includeAltitude": true,
+        "includeTimeOfCommunication": true
+      },
+      "endpoints": {
+        "kind": "placeholder",
+        "httpsUrl": "https://aml.example.invalid/za/etsi-ts-103-625",
+        "smsDestination": "112",
+        "nationalEndpointResponsive": false,
+        "fallbackTransports": ["sms", "email"],
+        "fallbackSmsEnv": "AML_ZA_SMS_TO",
+        "fallbackEmailEnv": "AML_ZA_EMAIL_TO",
+        "fallbackSmsRecipient": "+27834337276",
+        "fallbackEmailRecipient": "kebba@number.web.za",
+        "notes": "TEMPORARY until official South African AML endpoints are available. South Africa recognizes 112, 10111, and 10177. The national 112 AML endpoint does not respond, so dispatch uses SMS and email fallback immediately and does not wait on 112. Temporary default fallback SMS is +27834337276 (local format 0834337276). Temporary default fallback email is kebba@number.web.za. AML_ZA_SMS_TO or AML_EMERGENCY_SMS_TO, and AML_ZA_EMAIL_TO or AML_EMERGENCY_EMAIL_TO, override these defaults at runtime."
+      }
+    },
+    {
+      "id": "eu-112",
+      "countryIso": "EU",
+      "name": "Generic European Union 112 template",
+      "mcc": [],
+      "emergencyNumbers": ["112"],
+      "protocol": {
+        "amlVersion": 1,
+        "transports": ["sms", "https", "sip-pidf-lo"],
+        "httpsBodyFormat": "form",
+        "locationConfidence": 0.68,
+        "sendOffsetsSeconds": [0, 15, 30],
+        "maxWindowSeconds": 45,
+        "t1TimeoutSeconds": 20,
+        "smsPartialImsi": true,
+        "includeAltitude": false,
+        "includeTimeOfCommunication": true
+      },
+      "endpoints": {
+        "kind": "placeholder",
+        "httpsUrl": "https://aml.example.invalid/eu/etsi-ts-103-625",
+        "smsDestination": "112",
+        "nationalEndpointResponsive": true,
+        "fallbackTransports": ["sms", "email"],
+        "fallbackSmsEnv": "AML_FALLBACK_SMS_TO",
+        "fallbackEmailEnv": "AML_FALLBACK_EMAIL_TO",
+        "fallbackSmsRecipient": null,
+        "fallbackEmailRecipient": null,
+        "notes": "TEMPLATE. Copy this profile for an EU member state, fill mcc with that country's mobile country codes, and replace the placeholder endpoints with the national AML SMS and HTTPS addresses published to handset OS providers. If the primary HTTPS/112 attempt fails, fallback SMS and email use AML_FALLBACK_SMS_TO and AML_FALLBACK_EMAIL_TO."
+      }
+    },
+    {
+      "id": "test-local",
+      "countryIso": "ZZ",
+      "name": "Local mock PSAP (test only)",
+      "mcc": ["001"],
+      "emergencyNumbers": ["112", "911", "10111"],
+      "protocol": {
+        "amlVersion": 1,
+        "transports": ["sms", "https", "sip-pidf-lo"],
+        "httpsBodyFormat": "json",
+        "locationConfidence": 0.68,
+        "sendOffsetsSeconds": [0, 15, 30],
+        "maxWindowSeconds": 45,
+        "t1TimeoutSeconds": 5,
+        "httpsTimeoutMs": 3000,
+        "httpsMaxRetries": 1,
+        "smsPartialImsi": true,
+        "includeAltitude": true,
+        "includeTimeOfCommunication": true
+      },
+      "endpoints": {
+        "kind": "test",
+        "httpsUrl": "http://127.0.0.1:43125/v1/aml/https",
+        "smsDestination": "112",
+        "notes": "TEST ONLY. Points at the local mock PSAP in test-kit/. Never dial a real emergency number when using this profile. HTTP is permitted only because the receiver is loopback. This profile is not the personal test endpoint."
+      }
+    },
+    {
+      "id": "test",
+      "countryIso": "ZZ",
+      "name": "Explicit test endpoint",
+      "mcc": ["999"],
+      "emergencyNumbers": ["112"],
+      "protocol": {
+        "amlVersion": 1,
+        "transports": ["sms", "https", "sip-pidf-lo", "email"],
+        "httpsBodyFormat": "json",
+        "locationConfidence": 0.68,
+        "sendOffsetsSeconds": [0, 15, 30],
+        "maxWindowSeconds": 45,
+        "t1TimeoutSeconds": 5,
+        "httpsTimeoutMs": 3000,
+        "httpsMaxRetries": 1,
+        "smsPartialImsi": true,
+        "includeAltitude": true,
+        "includeTimeOfCommunication": true
+      },
+      "endpoints": {
+        "kind": "test",
+        "httpsUrl": "http://127.0.0.1:43125/v1/aml/https",
+        "smsDestination": "+27834337276",
+        "smsLocalFormat": "0834337276",
+        "emergencyEmail": "kebba@number.web.za",
+        "notes": "TEST ONLY. Not a national PSAP and not selected by real 112 detection. Email endpoint kebba@number.web.za. SMS endpoint +27834337276 (South Africa local format 0834337276). Select this profile explicitly (profileId test, or the Android debug SEND_TEST_AML action). Live delivery uses environment variables only: AML_EMERGENCY_EMAIL_TO, AML_EMERGENCY_SMS_TO, AML_SMTP_HOST, AML_SMTP_PORT, AML_SMTP_USER, AML_SMTP_PASS, AML_EMAIL_FROM, AML_SMS_PROVIDER_URL, AML_SMS_API_KEY. No SMTP password or SMS API key is stored in this file."
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[Unit]
+Description=Number Web AML SMS adapter (Panacea) for navigate.number.web.za
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=numbernavigate
+Group=numbernavigate
+WorkingDirectory=/opt/number-navigate-aml/deploy
+# Holds PANACEA_USERNAME, PANACEA_PASSWORD, PANACEA_FROM and the local AML_SMS_API_KEY shared with the backend.
+EnvironmentFile=/etc/number-navigate-aml.env
+Environment=NAVIGATE_SMS_PORT=3091
+Environment=NAVIGATE_SMS_LOG=/var/log/number-navigate/sms-dispatch-events.log
+ExecStart=/usr/bin/node /opt/number-navigate-aml/deploy/number-navigate-sms-adapter.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/number-navigate
+
+[Install]
+WantedBy=multi-user.target
