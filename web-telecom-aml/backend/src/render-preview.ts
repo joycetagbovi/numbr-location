@@ -10,10 +10,10 @@ import { lookupPreviewRegion } from "./preview-region.js";
 
 const home = `<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Numbr Location · Test</title>
+<title>Number Web</title>
 <style>body{background:#121212;color:white;font:1.1rem/1.55 system-ui;max-width:34rem;margin:10vh auto;padding:1rem}
 a{display:inline-block;padding:.7rem 1rem;background:#abefd3;color:#10251e;border-radius:.5rem;text-decoration:none;font-weight:600}</style>
-<main><h1>Test your approximate location</h1>
+<main><h1>Number Web</h1>
 <p>Opening the preview sends your public IP address to ipwho.is. Each visit saves the estimated region and available coordinates in the test database for up to 30 days.</p>
 <p>No GPS access or emergency messages.</p><a href="/preview">Open preview</a></main></html>`;
 

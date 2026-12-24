@@ -39,16 +39,18 @@ export function renderCapturePage(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Number Web AML · Approximate region</title>
+  <title>Number Web</title>
   <style>
     body { margin: 0; background: #121212; color: #FFFFFF; font: 1.125rem/1.55 system-ui, sans-serif; }
-    main, footer { max-width: 35rem; margin: auto; padding: 0 1.25rem; overflow-wrap: anywhere; }
-    main { padding-top: 2.5rem; }
+    header, main, footer { max-width: 35rem; margin: auto; padding: 0 1.25rem; overflow-wrap: anywhere; }
+    header { padding-top: 2.5rem; }
+    h1 { margin: 0 0 1rem; font-size: 2.2rem; }
     a { color: inherit; }
     footer { margin-top: 1rem; font-size: 0.9rem; color: #bbb; }
   </style>
 </head>
 <body>
+  <header><h1>Number Web</h1></header>
   <main>${regionLabel(region)}</main>
   ${options.local && !region ? '<footer>Local connections bypass CloudFront, so no region was provided. <a href="/preview">Preview your approximate region</a></footer>' : ""}
   ${options.storage === "preview" ? "<footer>Saved this approximate location to PostgreSQL for 30 days. Refreshing saves a new preview.</footer>" : ""}
