@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: numbr-location-test
+    runtime: node
+    region: frankfurt
+    plan: free
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build -w @number/aml-backend
+    startCommand: node web-telecom-aml/backend/dist/src/render-preview.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.17.0
+      - key: DATABASE_URL
+        fromDatabase:
+          name: numbr-location-test-db
+          property: connectionString
+databases:
+  - name: numbr-location-test-db
+    region: frankfurt
+    plan: free
+    databaseName: number_aml
+    ipAllowList: []

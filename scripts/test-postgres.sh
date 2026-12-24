@@ -7,10 +7,11 @@ pg_ctl -D "$temp/data" -l "$temp/log" -o "-k $temp -c listen_addresses=''" -w st
 trap 'pg_ctl -D "$temp/data" -m fast -w stop && rm -rf "$temp"' EXIT
 export PGHOST="$temp" PGDATABASE=postgres PGUSER="$(id -un)"
 export DATABASE_URL="postgresql:///postgres?host=$temp"
-psql -X -v ON_ERROR_STOP=1 -f web-telecom-aml/backend/migrations/001_approximate_locations.sql
-psql -X -v ON_ERROR_STOP=1 -f web-telecom-aml/backend/migrations/002_device_locations.sql
-psql -X -v ON_ERROR_STOP=1 -f web-telecom-aml/backend/migrations/003_regional_counts.sql
-psql -X -v ON_ERROR_STOP=1 -f web-telecom-aml/backend/migrations/004_automatic_regions.sql
+node --input-type=module <<'JS'
+import { migrate } from "./web-telecom-aml/backend/dist/src/render-preview.js";
+await migrate(process.env.DATABASE_URL);
+await migrate(process.env.DATABASE_URL);
+JS
 node --input-type=module <<'JS'
 import assert from "node:assert/strict";
 import { once } from "node:events";

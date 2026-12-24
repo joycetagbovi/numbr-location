@@ -275,3 +275,9 @@ Use profile `test` for the lab email and SMS endpoints, or `test-local` (`MCC 00
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
+
+### Render test deployment
+
+[Deploy the test service on Render](https://render.com/deploy?repo=https://github.com/joycetagbovi/numbr-location)
+
+The root render.yaml creates a free web service and an internal PostgreSQL database in Frankfurt. Startup runs migrations before listening on PORT. Visit / for the disclosure and /preview to test IP-based location. The latter sends the forwarded visitor IP to ipwho.is and writes a new preview_ row on each successful visit. Forwarded headers can be unreliable. Never use these estimates for dispatch. The service has no public database reader, emergency link management or messaging routes. It needs no in-memory session state. /health checks the listener without a location lookup. Free databases expire after 30 days.

@@ -1,3 +1,5 @@
+import { lookupPreviewRegion } from "./preview-region.js";
+export { lookupPreviewRegion };
 import { createServer, IncomingMessage, ServerResponse } from "node:http";
 import { randomBytes } from "node:crypto";
 import { loadCountryConfig, selectProfile, selectProfileById, AmlCountryConfig } from "./config.js";
@@ -48,28 +50,6 @@ export function approximateRegionFromHeaders(req: IncomingMessage): ApproximateR
   if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) return null;
   const names = regionNames(req) ?? { city: null, region: null, country: null };
   return { ...names, latitude, longitude };
-}
-
-// Loopback preview only. Never forward the incoming headers, path or session.
-export async function lookupPreviewRegion(request = fetch): Promise<ApproximateRegion | RegionNames | null> {
-  try {
-    const response = await request("https://ipwho.is/?fields=success,city,region,country,latitude,longitude", {
-      signal: AbortSignal.timeout(5000), redirect: "error",
-    });
-    if (!response.ok) return null;
-    const data = await response.json() as Record<string, unknown>;
-    if (data.success !== true) return null;
-    const name = (value: unknown) => typeof value === "string" ? value.trim().slice(0, 80) || null : null;
-    const names = { city: name(data.city), region: name(data.region), country: name(data.country) };
-    const { latitude, longitude } = data;
-    if (typeof latitude === "number" && Math.abs(latitude) <= 90 &&
-        typeof longitude === "number" && Math.abs(longitude) <= 180) {
-      return { ...names, latitude, longitude };
-    }
-    return names.city || names.region || names.country ? names : null;
-  } catch {
-    return null;
-  }
 }
 
 function parseDeviceLocation(value: unknown): DeviceLocation | null {
