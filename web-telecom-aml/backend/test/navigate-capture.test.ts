@@ -158,7 +158,7 @@ test("local preview stores each visit separately without GPS", async () => {
     const html = await response.text();
     assert.equal(html, renderCapturePage({
       city: "Cape Town", region: null, country: "South Africa", latitude: -33.92487, longitude: 18.42405,
-    }, { storage: "preview" }));
+    }));
     assert.doesNotMatch(html, /<button|<script|geolocation|grouped totals/i);
     const partial = await fetch(url, { headers: { "cloudfront-viewer-country": "GH" } });
     assert.match(await partial.text(), /Approximate region: GH\./);

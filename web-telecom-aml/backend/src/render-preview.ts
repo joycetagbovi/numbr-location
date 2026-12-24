@@ -42,7 +42,7 @@ export function previewServer(save: SaveLocation, lookup = lookupPreviewRegion) 
       if (!region) return res.end(renderCapturePage(null));
       try {
         await save("preview_" + randomUUID(), region, "automatic", "ipwho.is");
-        return res.end(renderCapturePage(region, { storage: "preview" }));
+        return res.end(renderCapturePage(region));
       } catch {
         res.statusCode = 503;
         return res.end(renderCapturePage(region, { storage: "previewFailed" }));

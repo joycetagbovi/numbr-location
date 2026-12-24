@@ -37,7 +37,9 @@ try {
   const preview = await fetch(base + "/preview", { headers });
   assert.match(await preview.text(), /Approximate region: Accra/);
   for (let i = 0; i < 2; i++) {
-    assert.match(await (await fetch(base + "/preview")).text(), /Saved this approximate location/);
+    const page = await (await fetch(base + "/preview")).text();
+    assert.match(page, /Approximate region: Kumasi/);
+    assert.doesNotMatch(page, /Saved this approximate location|Refreshing saves/);
   }
   const previews = await db.query("SELECT * FROM approximate_locations WHERE starts_with(session_id, 'preview_')");
   assert.equal(previews.rowCount, 3);

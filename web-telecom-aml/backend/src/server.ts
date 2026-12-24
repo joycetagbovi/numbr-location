@@ -181,14 +181,14 @@ export function createBackend(options: BackendOptions = {}) {
       if (local && method === "GET" && url.pathname === "/preview") {
         const edge = approximateRegionFromHeaders(req) ?? regionNames(req);
         const region = edge ?? await (options.previewLookup ?? lookupPreviewRegion)();
-        let storage: "preview" | "previewFailed" | undefined;
+        let storage: "previewFailed" | undefined;
         if (region) {
           storage = "previewFailed";
           if (saveLocation) {
             try {
               const id = "preview_" + randomBytes(16).toString("base64url");
               await saveLocation(id, region, "automatic", edge ? "CloudFront" : "ipwho.is");
-              storage = "preview";
+              storage = undefined;
             } catch {
               console.error("Preview storage unavailable. Check PostgreSQL and migration 004.");
             }

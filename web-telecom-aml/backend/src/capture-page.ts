@@ -31,7 +31,7 @@ export function regionLabel(region: RegionNames | ApproximateRegion | null): str
 
 export function renderCapturePage(
   region: RegionNames | ApproximateRegion | null,
-  options: { storage?: "automatic" | "failed" | "preview" | "previewFailed"; showCountsNotice?: boolean; local?: boolean } = {},
+  options: { storage?: "automatic" | "failed" | "previewFailed"; showCountsNotice?: boolean; local?: boolean } = {},
 ): string {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -53,7 +53,6 @@ export function renderCapturePage(
   <header><h1>Number Web</h1></header>
   <main>${regionLabel(region)}</main>
   ${options.local && !region ? '<footer>Local connections bypass CloudFront, so no region was provided. <a href="/preview">Preview your approximate region</a></footer>' : ""}
-  ${options.storage === "preview" ? "<footer>Saved this approximate location to PostgreSQL for 30 days. Refreshing saves a new preview.</footer>" : ""}
   ${options.storage === "previewFailed" ? "<footer>Could not confirm the preview was saved. Check the database connection.</footer>" : ""}
   ${options.storage === "automatic" ? "<footer>For emergency assistance, we automatically store the first approximate location CloudFront estimates from your connection, including available coordinates, with this session for 30 days.</footer>" : ""}
   ${options.storage === "failed" ? "<footer>We could not confirm that the approximate location was saved for this emergency session.</footer>" : ""}
